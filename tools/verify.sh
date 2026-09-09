@@ -44,14 +44,15 @@ APT_ASSERT='
   echo "--- apt-cache policy ---"
   apt-cache policy oms | sed -n "1,6p"
   apt-get install -y -qq oms omsf >/dev/null
-  echo "--- installed ---"
-  dpkg-query -W -f="${Package} ${Version} ${Architecture}\n" oms omsf
+  echo "--- installed on $(dpkg --print-architecture) ---"
+  dpkg-query -W oms omsf
   got=$(oms --version)
   [ "$got" = "$OMS_VERSION" ] || { echo "oms --version said $got, wanted $OMS_VERSION" >&2; exit 1; }
   echo "oms --version -> $got"
   omsf --help | grep -q "Mount OMS Storage" || { echo "omsf --help did not look right" >&2; exit 1; }
   echo "omsf --help -> ok"
-  command -v node >/dev/null && echo "node -> $(node --version)"
+  if command -v node >/dev/null; then echo "node -> $(node --version)"; fi
+  if command -v fusermount3 >/dev/null; then echo "fusermount3 -> present"; fi
 '
 
 apt_test() {
@@ -70,13 +71,23 @@ NODESOURCE='
 '
 
 brew_test() {
+  # Only the download cache is kept between runs. Everything brew installs is
+  # still checksum-verified against the formula, so a stale file cannot pass.
+  docker volume create oms-brew-cache >/dev/null
   docker run --rm --platform linux/arm64 \
+    -v oms-brew-cache:/home/linuxbrew/.cache \
     -e TAP_NAME="$TAP_NAME" -e TAP_REPO="$TAP_REPO" \
     -e OMS_VERSION="$OMS_VERSION" \
     "$BREW_IMAGE" bash -lc '
       set -euo pipefail
-      export HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_ANALYTICS=1 HOMEBREW_NO_ENV_HINTS=1
+      export HOMEBREW_NO_ANALYTICS=1 HOMEBREW_NO_ENV_HINTS=1
+      # The image ships a Homebrew older than the bottle manifests on ghcr.io,
+      # and it cannot pour them until it updates itself.
+      brew update --quiet
       brew tap "$TAP_NAME" "$TAP_REPO"
+      # Homebrew will not load a formula from a third-party tap until the tap
+      # is trusted, and says so instead of installing anything.
+      brew trust "$TAP_NAME"
       echo "--- oms ---"
       brew install oms
       got=$(oms --version)

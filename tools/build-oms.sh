@@ -91,7 +91,10 @@ note "$DEB"
 
 TAR="oms-${VERSION}-any.tar.gz"
 rm -f "$BUILD_DIR/$TAR"
-COPYFILE_DISABLE=1 tar -czf "$BUILD_DIR/$TAR" -C "$STAGE" oms.js
+# --no-xattrs or macOS writes a com.apple.provenance header that every tar on
+# the installing side warns about. Ownership is normalised for the same reason.
+COPYFILE_DISABLE=1 tar --no-xattrs --uid 0 --gid 0 --uname root --gname root \
+  -czf "$BUILD_DIR/$TAR" -C "$STAGE" oms.js
 note "$TAR"
 
 rm -rf "$BUILD_DIR/stage"

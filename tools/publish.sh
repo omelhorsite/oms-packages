@@ -273,9 +273,13 @@ tarballs from <$BASE_URL>.
 
 \`\`\`sh
 brew tap $TAP_NAME $TAP_REPO
+brew trust $TAP_NAME
 brew install oms
 brew install omsf   # Linux only for now
 \`\`\`
+
+Homebrew will not load a formula from a third-party tap until the tap is
+trusted, so \`brew trust\` is required rather than advisory.
 
 | Formula | Version | Platforms |
 | --- | --- | --- |
@@ -324,4 +328,4 @@ commit_and_push "$TAP_DIR" "publish $published"
 
 say "Published to $BASE_URL"
 note "apt   deb [signed-by=/etc/apt/keyrings/oms.gpg] $BASE_URL/apt stable main"
-note "brew  brew tap $TAP_NAME $TAP_REPO"
+note "brew  brew tap $TAP_NAME $TAP_REPO && brew trust $TAP_NAME"

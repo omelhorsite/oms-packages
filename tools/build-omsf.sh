@@ -80,7 +80,8 @@ CONTROL
   mkdir -p "$OUT/tar-$arch"
   install -m 755 "$OUT/omsf-$arch" "$OUT/tar-$arch/omsf"
   rm -f "$BUILD_DIR/$TAR"
-  COPYFILE_DISABLE=1 tar -czf "$BUILD_DIR/$TAR" -C "$OUT/tar-$arch" omsf
+  COPYFILE_DISABLE=1 tar --no-xattrs --uid 0 --gid 0 --uname root --gname root \
+    -czf "$BUILD_DIR/$TAR" -C "$OUT/tar-$arch" omsf
   note "$TAR"
 done
 
