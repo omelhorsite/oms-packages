@@ -5,10 +5,10 @@ Maintainer: Afonso Coutinho <packages@omelhorsite.pt>
 Installed-Size: 688
 Depends: nodejs (>= 20)
 Filename: pool/main/o/oms/oms_0.4.1_all.deb
-Size: 128560
-MD5sum: be2d0d61919e13b3dc03ae0541227a0b
-SHA1: b578e239d88f4d731d5162d1065e57edc6a0c40a
-SHA256: fe75654d1be222379b3ba532ae5fa706250e5d7bdf4ef634831030cd62ca0716
+Size: 128620
+MD5sum: ae3443717d5992868af71ef4f8385372
+SHA1: 3e5c3485280338a18dd739284c49a9e433d6c333
+SHA256: 8ae5b1b432b56cc0602461e5f8e26f321f40fc440a968023a97f453797f685ce
 Section: utils
 Priority: optional
 Homepage: https://omelhorsite.pt
@@ -25,10 +25,10 @@ Maintainer: Afonso Coutinho <packages@omelhorsite.pt>
 Installed-Size: 5618
 Depends: fuse3
 Filename: pool/main/o/omsf/omsf_0.1.0_amd64.deb
-Size: 1924448
-MD5sum: 0d5b5a13b43bcea910f8cb2493bbcd92
-SHA1: 2d8a3753975f6e13492101e2c893ea8f7727349b
-SHA256: c4a55ecad9c29494d66400a2aceea6506123c127e446a9fa9a5c7075dc6df602
+Size: 1923156
+MD5sum: 2ced3b3ed7a38c3bffc9077f91c1096f
+SHA1: b3a078f182245f34c63763814b2736d749a20268
+SHA256: 0416064fcd38d1807662a6f1084532b20b2d5c312a49cacc7749d598280578f9
 Section: utils
 Priority: optional
 Homepage: https://omelhorsite.pt

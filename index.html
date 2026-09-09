@@ -100,10 +100,13 @@ on most distributions means being in the <code>fuse</code> group or having
 <h2>Homebrew</h2>
 
 <pre><code>brew tap afonsopc/oms https://github.com/afonsopc/homebrew-oms
+brew trust afonsopc/oms
 brew install oms
 brew install omsf   # Linux only for now</code></pre>
 
-<p class="note"><code>omsf</code> is Linux only until the macFUSE build lands.
+<p class="note">Homebrew refuses to load a formula from a third-party tap until
+you trust it, so the <code>brew trust</code> step is not optional.
+<code>omsf</code> is Linux only until the macFUSE build lands;
 <code>oms</code> works on macOS and Linux.</p>
 
 <h2>Without a package manager</h2>

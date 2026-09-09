@@ -35,9 +35,13 @@ first. `omsf` depends on `fuse3`.
 
 ```sh
 brew tap afonsopc/oms https://github.com/afonsopc/homebrew-oms
+brew trust afonsopc/oms
 brew install oms
 brew install omsf   # Linux only for now
 ```
+
+Homebrew will not load a formula from a third-party tap until the tap is
+trusted, so `brew trust` is required rather than advisory.
 
 ## Layout
 

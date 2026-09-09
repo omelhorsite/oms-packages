@@ -4,31 +4,31 @@ Hash: SHA256
 Architectures: amd64 arm64 all
 Codename: stable
 Components: main
-Date: Wed, 09 Sep 2026 12:03:16 +0000
+Date: Wed, 09 Sep 2026 12:13:14 +0000
 Description: omelhorsite command line tools
 Label: oms
 Origin: O Melhor Site
 Suite: stable
 MD5Sum:
- 96bd2f27546657383b9fe4cb9a6661d2              739 main/binary-all/Packages
- d4dfcc654cc0d16f4b8264178e5dbd35             1456 main/binary-amd64/Packages
- fd7cc8c75294863e63d5504c27e81e74             1456 main/binary-arm64/Packages
+ 2087d1037b1bd81c85313034be0f7e79              739 main/binary-all/Packages
+ 233f95928c90180aa8e3bdc59163a64b             1456 main/binary-amd64/Packages
+ 747c3edd7b383d88bafc13f13474647a             1456 main/binary-arm64/Packages
 SHA1:
- 1f38ec3cf8c013b2a9ab503935a449432ad2e079              739 main/binary-all/Packages
- a78e7c0f51e986f6047714d4edf6859d5069135f             1456 main/binary-amd64/Packages
- 829b8fa0bfb6b75f16348af2e74d92d3baffadec             1456 main/binary-arm64/Packages
+ 921acbdb975d7ee45978aabd04a5ce9a807736a7              739 main/binary-all/Packages
+ ffa80732df5c84cd62dc53612b266af1f073feb7             1456 main/binary-amd64/Packages
+ 9a8e156a1137b7c01aeee11222b1dc4066a083d5             1456 main/binary-arm64/Packages
 SHA256:
- 782b60dd66d5d4ebc3c766840844bd55f2c9aa81c82e1998d82157900b438663              739 main/binary-all/Packages
- 626fe18355e58df30ab487fea7a41602788010273b3f811be7cf0c4e608581b0             1456 main/binary-amd64/Packages
- 26873364b63310cb87e02ee68a7b5271eb81b0160720100f3e92ae09679df1da             1456 main/binary-arm64/Packages
+ 665f1a70e0fdb1fc224e22006dcf79db4ba3c6d01c8e67838fe78e95da6752ed              739 main/binary-all/Packages
+ a72e9e1bca0bd29c1ffec089ce314c2f6fd753f07485b238ce4f6b02112f8eb8             1456 main/binary-amd64/Packages
+ cdb777aeefdec0f2eb99338d5fd22e90023ed03d1b32e45a565b53d002c19aac             1456 main/binary-arm64/Packages
 SHA512:
- 8b042e2ce6d4eb4ecd5195ea93872e7e88d05fcabb1b826c7e6aa462dafe582d068b18579ad073664434f27fd3ed93e93ea6ae697db58e567705d4c843ed1ab1              739 main/binary-all/Packages
- 1c2b97e93a2ff35beb739e2ca20894d903cfc6ab9c5f483c6bdd85f3b775d04dfa0978c002febe78209bff490d8ecf0a4d32e359823e964441ac15648bff8752             1456 main/binary-amd64/Packages
- 6af7054dea3dd88f1d3fe5309ff686a2f98623b8ae03a2f848737daa60fecc0808f06c137ddb517336dbdec6c8ff35e306eafb9c4615bd4376c886d9a0eb62e4             1456 main/binary-arm64/Packages
+ 720a4729223a292a3857c5031c02a62e32020087d306d09010ab75ccea7e3492d7362755f41dbb94c496abd2471ab98d2c388509ae707c71df4e8f6af8952da3              739 main/binary-all/Packages
+ db2299c066efee0509ee839ac2ef721b7dce34bb8b4a5c0dc77601872d50f3726fa1a548221e0ddac73b02c89b5944146502f6d6bea9fe55146b598608e0c90c             1456 main/binary-amd64/Packages
+ 2843d6ff8ee12284ed7c03af314fa3fbbf2202b0dcc823ce13f6d8159b207bd459a3aa4b83b46d93db72f1576608d506e10bc2d58c9d812b5a4b4c3b508b3a22             1456 main/binary-arm64/Packages
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYIAB0WIQRma6RfKDrP89tGKeFw4lVWuJmwVwUCaqFLBAAKCRBw4lVWuJmw
-V8Q7AP9o5otgi0O/tXr19chN/lslMj2NWU+/LAT3j8X7CooCwgEA78p8zxxQmIdo
-XRfb+wdTZepCAJ/8HRbN86JhKdURjAU=
-=yeKE
+iHUEARYIAB0WIQRma6RfKDrP89tGKeFw4lVWuJmwVwUCaqFNWgAKCRBw4lVWuJmw
+V80PAP4m6knF0uh6t5U/7GeILmZkTK8C0GktL2Ii+iYynxx4+gEA/o1W+kJTjnJw
+Z7RoOt8NhvKb0+YEFVJY5aCIW/tA1AY=
+=HAzw
 -----END PGP SIGNATURE-----
