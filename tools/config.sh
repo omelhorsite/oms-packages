@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # Shared settings. Sourced by every script in this directory.
 
 # Where the published site answers. Changing this and re-publishing moves every

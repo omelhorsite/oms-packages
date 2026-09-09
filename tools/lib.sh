@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # Helpers shared by the build, publish and verify scripts.
 
 set -euo pipefail
