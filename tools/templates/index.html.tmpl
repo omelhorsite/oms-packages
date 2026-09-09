@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>oms packages</title>
+<style>
+:root {
+  --bg: #fbfbfa;
+  --fg: #1a1a1a;
+  --muted: #6a6a6a;
+  --rule: #e2e2df;
+  --code-bg: #f2f2ef;
+  --accent: #1c5d99;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16171a;
+    --fg: #e8e8e6;
+    --muted: #9a9a96;
+    --rule: #2c2e33;
+    --code-bg: #1e2024;
+    --accent: #7fb3e0;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto;
+  padding: 3rem 1.25rem 5rem;
+  max-width: 46rem;
+  background: var(--bg);
+  color: var(--fg);
+  font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+h1 { font-size: 1.75rem; margin: 0 0 .25rem; letter-spacing: -.01em; }
+h2 { font-size: 1.1rem; margin: 2.5rem 0 .75rem; padding-bottom: .35rem; border-bottom: 1px solid var(--rule); }
+h3 { font-size: .95rem; margin: 1.5rem 0 .5rem; color: var(--muted); font-weight: 600; }
+p { margin: .75rem 0; }
+.lede { color: var(--muted); margin-bottom: 2rem; }
+a { color: var(--accent); }
+pre {
+  background: var(--code-bg);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: .85rem 1rem;
+  overflow-x: auto;
+  font: 13px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .9em; }
+p code, li code, td code { background: var(--code-bg); padding: .1em .35em; border-radius: 3px; }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; margin: 1rem 0; }
+th, td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid var(--rule); }
+th { color: var(--muted); font-weight: 600; }
+.note { color: var(--muted); font-size: .9rem; }
+footer { margin-top: 3.5rem; padding-top: 1rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .85rem; }
+</style>
+</head>
+<body>
+
+<h1>oms packages</h1>
+<p class="lede">A signed APT repository and a Homebrew tap for the omelhorsite command line tools.</p>
+
+<table>
+  <tr><th>Tool</th><th>Version</th><th>What it is</th></tr>
+  <tr><td><code>oms</code></td><td>@OMS_VERSION@</td><td>Command line client for omelhorsite</td></tr>
+  <tr><td><code>omsf</code></td><td>@OMSF_VERSION@</td><td>Mounts OMS Storage as a local filesystem over FUSE</td></tr>
+</table>
+
+<h2>Debian and Ubuntu</h2>
+
+<p>Trust the signing key, add the repository, install:</p>
+
+<pre><code>sudo apt-get install -y curl ca-certificates
+sudo install -d -m 0755 /etc/apt/keyrings
+sudo curl -fsSL @BASE_URL@/apt/oms.gpg -o /etc/apt/keyrings/oms.gpg
+echo "deb [signed-by=/etc/apt/keyrings/oms.gpg] @BASE_URL@/apt stable main" \
+  | sudo tee /etc/apt/sources.list.d/oms.list
+sudo apt-get update
+sudo apt-get install -y oms omsf</code></pre>
+
+<p class="note">Architectures: <code>amd64</code> and <code>arm64</code>. The key fingerprint is
+<code>@FINGERPRINT@</code>.</p>
+
+<h3>oms needs node 20 or newer</h3>
+
+<p>Debian 13 (trixie) and Ubuntu 24.04 satisfy that from their own repositories.
+Debian 12 (bookworm) ships node 18, so install a newer one first, for example
+from <a href="https://github.com/nodesource/distributions">NodeSource</a>:</p>
+
+<pre><code>curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
+sudo apt-get install -y nodejs</code></pre>
+
+<h3>omsf needs fuse3</h3>
+
+<p>It is pulled in as a dependency. Mounting needs permission to use FUSE, which
+on most distributions means being in the <code>fuse</code> group or having
+<code>user_allow_other</code> in <code>/etc/fuse.conf</code> if you want
+<code>--allow-other</code>.</p>
+
+<h2>Homebrew</h2>
+
+<pre><code>brew tap @TAP_NAME@ @TAP_REPO@
+brew install oms
+brew install omsf   # Linux only for now</code></pre>
+
+<p class="note"><code>omsf</code> is Linux only until the macFUSE build lands.
+<code>oms</code> works on macOS and Linux.</p>
+
+<h2>Without a package manager</h2>
+
+<p>The tarballs the tap downloads are plain files and can be used directly:</p>
+
+<pre><code>curl -fsSLO @BASE_URL@/releases/oms/@OMS_VERSION@/oms-@OMS_VERSION@-any.tar.gz
+curl -fsSLO @BASE_URL@/releases/omsf/@OMSF_VERSION@/omsf-@OMSF_VERSION@-linux-amd64.tar.gz</code></pre>
+
+<p>Every tarball has a <code>.sha256</code> next to it. <code>oms</code> ships as
+a single JavaScript file that node runs; <code>omsf</code> is a static-ish ELF
+binary that needs <code>libfuse3</code> present.</p>
+
+<h2>Verify what you installed</h2>
+
+<pre><code>oms --version
+oms manifest --json      # every command and flag, as data
+omsf --help</code></pre>
+
+<footer>
+Built and signed on a laptop, published as static files. Sources:
+<a href="https://github.com/afonsopc/oms-packages">oms-packages</a>,
+<a href="@TAP_REPO@">homebrew-oms</a>.
+The tools themselves live in private repositories.
+</footer>
+
+</body>
+</html>
