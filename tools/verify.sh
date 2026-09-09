@@ -71,11 +71,9 @@ NODESOURCE='
 '
 
 brew_test() {
-  # Only the download cache is kept between runs. Everything brew installs is
-  # still checksum-verified against the formula, so a stale file cannot pass.
-  docker volume create oms-brew-cache >/dev/null
+  # No cache volume here: a named volume is root-owned, the image runs as
+  # linuxbrew, and brew cannot even fetch its own ruby into it.
   docker run --rm --platform linux/arm64 \
-    -v oms-brew-cache:/home/linuxbrew/.cache \
     -e TAP_NAME="$TAP_NAME" -e TAP_REPO="$TAP_REPO" \
     -e OMS_VERSION="$OMS_VERSION" \
     "$BREW_IMAGE" bash -lc '
