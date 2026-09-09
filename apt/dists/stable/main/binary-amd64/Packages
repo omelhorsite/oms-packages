@@ -1,0 +1,39 @@
+Package: oms
+Version: 0.4.1
+Architecture: all
+Maintainer: Afonso Coutinho <packages@omelhorsite.pt>
+Installed-Size: 688
+Depends: nodejs (>= 20)
+Filename: pool/main/o/oms/oms_0.4.1_all.deb
+Size: 128560
+MD5sum: be2d0d61919e13b3dc03ae0541227a0b
+SHA1: b578e239d88f4d731d5162d1065e57edc6a0c40a
+SHA256: fe75654d1be222379b3ba532ae5fa706250e5d7bdf4ef634831030cd62ca0716
+Section: utils
+Priority: optional
+Homepage: https://omelhorsite.pt
+Description: Command line client for omelhorsite
+ oms drives the omelhorsite API from a shell: authentication, storage,
+ tickets, quotas, short links and cron jobs. It has a stable exit code
+ contract, prints JSON when stdout is not a terminal, and describes every
+ command it has with "oms manifest --json".
+
+Package: omsf
+Version: 0.1.0
+Architecture: amd64
+Maintainer: Afonso Coutinho <packages@omelhorsite.pt>
+Installed-Size: 5618
+Depends: fuse3
+Filename: pool/main/o/omsf/omsf_0.1.0_amd64.deb
+Size: 1924448
+MD5sum: 0d5b5a13b43bcea910f8cb2493bbcd92
+SHA1: 2d8a3753975f6e13492101e2c893ea8f7727349b
+SHA256: c4a55ecad9c29494d66400a2aceea6506123c127e446a9fa9a5c7075dc6df602
+Section: utils
+Priority: optional
+Homepage: https://omelhorsite.pt
+Description: Mount omelhorsite storage as a local filesystem
+ omsf mounts OMS Storage on a directory over FUSE, so ordinary tools read and
+ write it without knowing there is an API underneath. Metadata is cached,
+ reads are fetched in blocks and writes are staged locally before upload.
+
