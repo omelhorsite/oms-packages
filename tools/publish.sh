@@ -119,6 +119,8 @@ docker_run linux/arm64 \
         > "dists/stable/main/binary-$arch/Packages" 2>/dev/null
     done
 
+    # Written outside the tree first: a Release file already sitting in
+    # dists/stable ends up listed among its own checksums.
     apt-ftparchive \
       -o APT::FTPArchive::Release::Origin="O Melhor Site" \
       -o APT::FTPArchive::Release::Label="oms" \
@@ -127,7 +129,8 @@ docker_run linux/arm64 \
       -o APT::FTPArchive::Release::Architectures="amd64 arm64 all" \
       -o APT::FTPArchive::Release::Components="main" \
       -o APT::FTPArchive::Release::Description="omelhorsite command line tools" \
-      release dists/stable > dists/stable/Release
+      release dists/stable > /tmp/Release
+    mv /tmp/Release dists/stable/Release
 
     gpg --batch --yes --quiet --clearsign \
       -o dists/stable/InRelease dists/stable/Release
