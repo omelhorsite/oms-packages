@@ -1,8 +1,8 @@
 # oms-packages
 
 Distribution for the omelhorsite command line tools: a signed APT repository and
-the tarballs behind the [Homebrew tap](https://github.com/afonsopc/homebrew-oms), served as static files from
-GitHub Pages at <https://afonsopc.github.io/oms-packages>.
+the tarballs behind the [Homebrew tap](https://github.com/omelhorsite/homebrew-oms), served as static files from
+GitHub Pages at <https://omelhorsite.github.io/oms-packages>.
 
 | Tool | Version | What it is |
 | --- | --- | --- |
@@ -17,8 +17,8 @@ laptop and only the artefacts are committed.
 ```sh
 sudo apt-get install -y curl ca-certificates
 sudo install -d -m 0755 /etc/apt/keyrings
-sudo curl -fsSL https://afonsopc.github.io/oms-packages/apt/oms.gpg -o /etc/apt/keyrings/oms.gpg
-echo "deb [signed-by=/etc/apt/keyrings/oms.gpg] https://afonsopc.github.io/oms-packages/apt stable main" \
+sudo curl -fsSL https://omelhorsite.github.io/oms-packages/apt/oms.gpg -o /etc/apt/keyrings/oms.gpg
+echo "deb [signed-by=/etc/apt/keyrings/oms.gpg] https://omelhorsite.github.io/oms-packages/apt stable main" \
   | sudo tee /etc/apt/sources.list.d/oms.list
 sudo apt-get update
 sudo apt-get install -y oms omsf
@@ -34,8 +34,8 @@ first. `omsf` depends on `fuse3`.
 ## Install with Homebrew
 
 ```sh
-brew tap afonsopc/oms https://github.com/afonsopc/homebrew-oms
-brew trust afonsopc/oms
+brew tap omelhorsite/oms https://github.com/omelhorsite/homebrew-oms
+brew trust omelhorsite/oms
 brew install oms
 brew install omsf   # Linux only for now
 ```

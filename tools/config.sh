@@ -3,10 +3,10 @@
 
 # Where the published site answers. Changing this and re-publishing moves every
 # URL in the apt sources line, the formulas and the install page.
-BASE_URL="${BASE_URL:-https://afonsopc.github.io/oms-packages}"
+BASE_URL="${BASE_URL:-https://omelhorsite.github.io/oms-packages}"
 
-TAP_REPO="${TAP_REPO:-https://github.com/afonsopc/homebrew-oms}"
-TAP_NAME="${TAP_NAME:-afonsopc/oms}"
+TAP_REPO="${TAP_REPO:-https://github.com/omelhorsite/homebrew-oms}"
+TAP_NAME="${TAP_NAME:-omelhorsite/oms}"
 
 MAINTAINER="Afonso Coutinho <packages@omelhorsite.pt>"
 HOMEPAGE="https://omelhorsite.pt"

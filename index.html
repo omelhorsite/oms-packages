@@ -72,8 +72,8 @@ footer { margin-top: 3.5rem; padding-top: 1rem; border-top: 1px solid var(--rule
 
 <pre><code>sudo apt-get install -y curl ca-certificates
 sudo install -d -m 0755 /etc/apt/keyrings
-sudo curl -fsSL https://afonsopc.github.io/oms-packages/apt/oms.gpg -o /etc/apt/keyrings/oms.gpg
-echo "deb [signed-by=/etc/apt/keyrings/oms.gpg] https://afonsopc.github.io/oms-packages/apt stable main" \
+sudo curl -fsSL https://omelhorsite.github.io/oms-packages/apt/oms.gpg -o /etc/apt/keyrings/oms.gpg
+echo "deb [signed-by=/etc/apt/keyrings/oms.gpg] https://omelhorsite.github.io/oms-packages/apt stable main" \
   | sudo tee /etc/apt/sources.list.d/oms.list
 sudo apt-get update
 sudo apt-get install -y oms omsf</code></pre>
@@ -99,8 +99,8 @@ on most distributions means being in the <code>fuse</code> group or having
 
 <h2>Homebrew</h2>
 
-<pre><code>brew tap afonsopc/oms https://github.com/afonsopc/homebrew-oms
-brew trust afonsopc/oms
+<pre><code>brew tap omelhorsite/oms https://github.com/omelhorsite/homebrew-oms
+brew trust omelhorsite/oms
 brew install oms
 brew install omsf   # Linux only for now</code></pre>
 
@@ -113,8 +113,8 @@ you trust it, so the <code>brew trust</code> step is not optional.
 
 <p>The tarballs the tap downloads are plain files and can be used directly:</p>
 
-<pre><code>curl -fsSLO https://afonsopc.github.io/oms-packages/releases/oms/0.4.1/oms-0.4.1-any.tar.gz
-curl -fsSLO https://afonsopc.github.io/oms-packages/releases/omsf/0.1.0/omsf-0.1.0-linux-amd64.tar.gz</code></pre>
+<pre><code>curl -fsSLO https://omelhorsite.github.io/oms-packages/releases/oms/0.4.1/oms-0.4.1-any.tar.gz
+curl -fsSLO https://omelhorsite.github.io/oms-packages/releases/omsf/0.1.0/omsf-0.1.0-linux-amd64.tar.gz</code></pre>
 
 <p>Every tarball has a <code>.sha256</code> next to it. <code>oms</code> ships as
 a single JavaScript file that node runs; <code>omsf</code> is a static-ish ELF
@@ -128,8 +128,8 @@ omsf --help</code></pre>
 
 <footer>
 Built and signed on a laptop, published as static files. Sources:
-<a href="https://github.com/afonsopc/oms-packages">oms-packages</a>,
-<a href="https://github.com/afonsopc/homebrew-oms">homebrew-oms</a>.
+<a href="https://github.com/omelhorsite/oms-packages">oms-packages</a>,
+<a href="https://github.com/omelhorsite/homebrew-oms">homebrew-oms</a>.
 The tools themselves live in private repositories.
 </footer>
 
