@@ -264,12 +264,18 @@ else
 fi
 
 cat > "$TAP_DIR/README.md" <<TAPREADME
-# homebrew-oms
+<p align="center">
+  <img src="./docs/brand/logo.svg" width="84" alt="O Melhor Site · Homebrew">
+</p>
+
+# O Melhor Site · Homebrew
 
 Homebrew tap for the omelhorsite command line tools. The formulas are generated
 by \`tools/publish.sh\` in
 [omelhorsite/oms-packages](https://github.com/omelhorsite/oms-packages) and download
 tarballs from <$BASE_URL>.
+
+## Install the tools
 
 \`\`\`sh
 brew tap $TAP_NAME $TAP_REPO
